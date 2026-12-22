@@ -827,4 +827,13 @@ export const EN: Record<string, string> = {
   'Chấm công không tồn tại': 'Attendance record does not exist',
   'Ca đang mở không tồn tại': 'There is no open shift',
   'Công trình@one': 'Project',
+  // Excel thu chi hằng ngày
+  'Đã bật xuất Excel thu chi hằng ngày': 'Daily receipts and expenses Excel export turned on',
+  'Đã tắt xuất Excel thu chi hằng ngày': 'Daily receipts and expenses Excel export turned off',
+  'Excel thu chi hằng ngày': 'Daily receipts and expenses Excel',
+  'Xuất Excel thu chi và vật tư mỗi ngày': 'Export receipts, expenses and materials to Excel every day',
+  'Sau mỗi ngày làm việc, tự lưu file Excel phiếu thu, mốc thanh toán, phiếu chi và vật tư xuất cho từng công trình của ngày đó cạnh bản sao lưu. Giữ {n} bản gần nhất. Mở được bằng Excel hoặc Google Sheets mà không cần phần mềm.': "After each working day, an Excel file of that day's receipts, payment milestones, expenses and materials issued per project is saved next to the backups. The latest {n} files are kept. It opens in Excel or Google Sheets without this software.",
+  'Tải về': 'Download',
+  'Tên file không hợp lệ': 'Invalid file name',
+  'Chưa có file nào. File của một ngày được tạo sau khi ngày đó kết thúc (ngày không có chứng từ thì không tạo file).': "No files yet. A day's file is created after that day ends (no file is created for a day without any entries).",
 };

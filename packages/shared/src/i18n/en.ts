@@ -836,4 +836,7 @@ export const EN: Record<string, string> = {
   'Tải về': 'Download',
   'Tên file không hợp lệ': 'Invalid file name',
   'Chưa có file nào. File của một ngày được tạo sau khi ngày đó kết thúc (ngày không có chứng từ thì không tạo file).': "No files yet. A day's file is created after that day ends (no file is created for a day without any entries).",
+  'Có phiên bản mới {v}.': 'Version {v} is available.',
+  'Xem và tải về': 'View and download',
+  'Ẩn thông báo phiên bản này': 'Hide this version notice',
 };

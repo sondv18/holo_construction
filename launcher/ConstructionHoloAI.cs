@@ -19,7 +19,7 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("HOLO Construction")]
 [assembly: AssemblyDescription("Quan ly doi thi cong xay dung: du toan, tien do, cham cong, vat tu, phat sinh, quyet toan - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Construction contributors - GPL-3.0-or-later")]
-[assembly: AssemblyInformationalVersion("0.1.1")]
+[assembly: AssemblyInformationalVersion("0.1.2")]
 
 namespace ConstructionHoloAI
 {

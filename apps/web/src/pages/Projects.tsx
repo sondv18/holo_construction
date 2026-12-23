@@ -59,7 +59,10 @@ export default function Projects() {
             </option>
           ))}
         </Select>
-        <Switch checked={late} onChange={setLate} label={t('Chỉ công trình trễ tiến độ')} />
+        <label className="flex items-center gap-2 text-sm">
+          <Switch checked={late} onChange={setLate} label={t('Chỉ công trình trễ tiến độ')} />
+          <span>{t('Chỉ công trình trễ tiến độ')}</span>
+        </label>
       </div>
       {list.isLoading ? (
         <Loading />

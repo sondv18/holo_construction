@@ -161,7 +161,10 @@ function CrewForm({ crew, onClose }: { crew: CrewDto | null; onClose: () => void
         <Field label={t('Ghi chú')} className="sm:col-span-2">
           <Input value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />
         </Field>
-        <Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang hoạt động')} />
+        <label className="flex items-center gap-2 text-sm">
+          <Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang hoạt động')} />
+          <span>{t('Đang hoạt động')}</span>
+        </label>
       </div>
     </Modal>
   );
@@ -235,7 +238,10 @@ function WorkerForm({ worker, crews, onClose }: { worker: WorkerDto | null; crew
         <Field label={t('Đơn giá một công')} hint={t('Đổi đơn giá không ảnh hưởng công đã chấm')}>
           <Input type="number" min={0} value={f.dailyWage || ''} onChange={(e) => setF({ ...f, dailyWage: Math.max(0, Math.round(Number(e.target.value) || 0)) })} />
         </Field>
-        <Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang làm')} />
+        <label className="flex items-center gap-2 text-sm">
+          <Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang làm')} />
+          <span>{t('Đang làm')}</span>
+        </label>
       </div>
     </Modal>
   );

@@ -368,7 +368,10 @@ function AcceptForm({
             {t('{n} hạng mục chưa đủ khối lượng dự toán: nghiệm thu đạt cần quyền duyệt phát sinh và lý do.', { n: notDone.length })}
           </p>
         )}
-        <Switch checked={f.passed} onChange={(v) => setF({ ...f, passed: v })} label={t('Đạt')} />
+        <label className="flex items-center gap-2 text-sm">
+          <Switch checked={f.passed} onChange={(v) => setF({ ...f, passed: v })} label={t('Đạt')} />
+          <span>{t('Đạt')}</span>
+        </label>
         <Field label={t('Thành phần tham gia')}>
           <Input value={f.participants} placeholder={t('Chủ đầu tư, tư vấn giám sát, chỉ huy trưởng…')} onChange={(e) => setF({ ...f, participants: e.target.value })} />
         </Field>

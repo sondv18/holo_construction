@@ -1,6 +1,6 @@
 {
   "name": "holo-construction",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "description": "HOLO Construction - phần mềm cho đội thi công xây dựng: công trình, dự toán khối lượng × đơn giá, mốc thanh toán, tiến độ, chấm công, vật tư theo lô và hao hụt, nhật ký và ảnh hiện trường, nghiệm thu, phát sinh có duyệt, thầu phụ, giữ lại bảo hành, quyết toán, báo cáo. Chạy offline trên Windows hoặc VPS.",

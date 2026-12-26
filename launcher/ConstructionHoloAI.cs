@@ -19,7 +19,7 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("HOLO Construction")]
 [assembly: AssemblyDescription("Quan ly doi thi cong xay dung: du toan, tien do, cham cong, vat tu, phat sinh, quyet toan - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Construction contributors - GPL-3.0-or-later")]
-[assembly: AssemblyInformationalVersion("0.1.7")]
+[assembly: AssemblyInformationalVersion("0.1.8")]
 
 namespace ConstructionHoloAI
 {
@@ -31,6 +31,7 @@ namespace ConstructionHoloAI
         private static void Main(string[] args)
         {
             bool created;
+            string installer = null;
             using (Mutex mutex = new Mutex(true, "Local\\ConstructionHoloAI_Launcher", out created))
             {
                 Paths paths = Paths.Resolve();
@@ -46,6 +47,24 @@ namespace ConstructionHoloAI
                 LauncherContext ctx = new LauncherContext(paths);
                 Application.Run(ctx);
                 GC.KeepAlive(mutex);
+                installer = ctx.UpdateInstaller;
+            }
+            // Khóa đã nhả: bộ cài không còn thấy phần mềm đang chạy
+            if (installer != null) RunInstaller(installer);
+        }
+
+        private static void RunInstaller(string file)
+        {
+            try
+            {
+                ProcessStartInfo si = new ProcessStartInfo(file);
+                si.UseShellExecute = true;
+                Process.Start(si);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không mở được bộ cài bản mới: " + ex.Message + "\n\nHOLO Construction sẽ mở lại bản đang dùng. Bạn có thể tải bộ cài từ trang phát hành.", "HOLO Construction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Process.Start(Application.ExecutablePath);
             }
         }
     }
@@ -292,6 +311,7 @@ namespace ConstructionHoloAI
             si.WorkingDirectory = paths.AppDir;
             si.EnvironmentVariables["CN_DATA_DIR"] = paths.DataDir;
             si.EnvironmentVariables["CN_WEB_DIR"] = paths.WebDir;
+            if (!paths.Portable) si.EnvironmentVariables["CN_SELF_UPDATE"] = "1";
             si.EnvironmentVariables["NODE_ENV"] = "production";
             node = new Process();
             node.StartInfo = si;
@@ -321,6 +341,7 @@ namespace ConstructionHoloAI
             ui.Post(delegate
             {
                 if (exiting) return;
+                if (code == 10 && QuitForUpdate()) return;
                 if (code == 3)
                 {
                     // Một máy chủ khác đang dùng cùng thư mục dữ liệu
@@ -338,6 +359,32 @@ namespace ConstructionHoloAI
                 tray.ShowBalloonTip(4000, Program.Name, "Máy chủ vừa dừng, đang tự khởi động lại…", ToolTipIcon.Warning);
                 StartNode();
             }, null);
+        }
+
+        /// <summary>Bộ cài cần mở sau khi launcher thoát (null = thoát bình thường).</summary>
+        public string UpdateInstaller;
+
+        // Máy chủ đã tải, kiểm tra bộ cài mới và sao lưu xong (mã thoát 10): thoát để bộ cài ghi đè được.
+        private bool QuitForUpdate()
+        {
+            try
+            {
+                string dir = Path.Combine(paths.DataDir, "updates");
+                string name = File.ReadAllText(Path.Combine(dir, "ready.txt")).Trim();
+                string file = Path.Combine(dir, name);
+                if (!Regex.IsMatch(name, "^ConstructionHoloAI-\\d+\\.\\d+\\.\\d+-Setup\\.exe$") || !File.Exists(file)) return false;
+                UpdateInstaller = file;
+            }
+            catch
+            {
+                return false;
+            }
+            exiting = true;
+            try { if (nodeLog != null) nodeLog.Dispose(); } catch { }
+            tray.Visible = false;
+            tray.Dispose();
+            ExitThread();
+            return true;
         }
 
         private static bool Ready(int prt)
